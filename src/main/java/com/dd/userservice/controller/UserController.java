@@ -2,6 +2,7 @@ package com.dd.userservice.controller;
 
 import com.dd.userservice.dto.UserInputDto;
 import com.dd.userservice.dto.UserResponseDto;
+import com.dd.userservice.dto.UserUpdateDto;
 import com.dd.userservice.entity.User;
 import com.dd.userservice.service.UserService;
 import jakarta.validation.Valid;
@@ -33,15 +34,15 @@ public class UserController {
         return new ResponseEntity<>(users, HttpStatus.ACCEPTED);
     }
 
-    @DeleteMapping("/deleteusers")
-    public ResponseEntity<String> deleteUsers(@RequestBody List<Long> userIds) {
-        userService.deleteUser(userIds);
-        return ResponseEntity.ok("Users deleted successfully");
+    @DeleteMapping("/deleteuser/{id}")
+    public ResponseEntity<String> deleteUsers(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.ok("User deleted successfully");
     }
 
-    @PutMapping("/updateuser")
-    public ResponseEntity<String> updateUser(@RequestBody UserInputDto dto, @PathVariable Long Id){
-        userService.updateUser(Id,dto);
+    @PutMapping("/updateuser/{id}")
+    public ResponseEntity<String> updateUser(@RequestBody UserUpdateDto dto, @PathVariable Long id){
+        userService.updateUser(id,dto);
         return ResponseEntity.ok("The user has been updated successfully ");
     }
 

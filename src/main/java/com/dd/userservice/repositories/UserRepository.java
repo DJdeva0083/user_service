@@ -11,6 +11,7 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmailId(@Email(message = "Invalid email format") @NotBlank String emailId);
+    boolean existsByEmailId(@Email(message = "Invalid email format") @NotBlank String emailId);
     // Additional query methods can be defined here if needed
 
 
